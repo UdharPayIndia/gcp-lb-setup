@@ -9,7 +9,7 @@
 #   staging-support-service        → 8089
 #   staging-account-preference     → 8086
 #   stage-dlt                      → 8082  (adjust if needed)
-#   staging-platform-rule-engine   → 8081  (adjust if needed)
+#   notification                   → 8084
 #   staging-platform-charge-service→ 8082
 #   staging-platform-party-service → 8083
 #   stage-key                      → 8077

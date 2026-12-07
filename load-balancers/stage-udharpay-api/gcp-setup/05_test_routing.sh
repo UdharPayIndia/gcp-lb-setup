@@ -82,8 +82,8 @@ test_route "/superkey/" "superkey" "$STAGING_SUBDOMAIN"
 # P220: dlt
 test_route "/dlt/" "dlt" "$STAGING_SUBDOMAIN"
 
-# P250: rule-engine
-test_route "/rule/actuator/health" "UP" "$STAGING_SUBDOMAIN"
+# P250: notification
+test_route "/notification/actuator/health" "UP" "$STAGING_SUBDOMAIN"
 
 # P280: workflow
 test_route "/workflow/" "workflow" "$STAGING_SUBDOMAIN" # Adjust expected string to match workflow's health check

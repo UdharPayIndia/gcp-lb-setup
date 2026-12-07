@@ -83,7 +83,7 @@ BACKEND_SERVICES=(
   stage-bs-as1-udharpay-api
   stage-bs-as1-superkey
   stage-bs-as1-dlt
-  stage-bs-as1-platform-rule-engine
+  stage-bs-as1-notification
   stage-bs-as1-platform-charge-service
   stage-bs-as1-platform-party-service
   stage-bs-as1-workflow
@@ -128,7 +128,7 @@ HEALTH_CHECKS=(
   stage-hc-as1-support-service
   stage-hc-as1-account-preference
   stage-hc-as1-dlt
-  stage-hc-as1-platform-rule-engine
+  stage-hc-as1-notification
   stage-hc-as1-platform-charge-service
   stage-hc-as1-platform-party-service
   stage-hc-as1-key

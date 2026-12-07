@@ -281,9 +281,9 @@ pathMatchers:
     priority: 240
     service: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-payments-and-billing
   - matchRules:
-    - prefixMatch: /rule/
+    - prefixMatch: /notification/
     priority: 250
-    service: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-platform-rule-engine
+    service: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-notification
   - matchRules:
     - prefixMatch: /kyc/
     - prefixMatch: /workflow/

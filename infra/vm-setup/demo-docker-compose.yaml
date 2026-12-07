@@ -33,9 +33,9 @@ services:
       - "8083:80"
     restart: always
 
-  rule-engine:
+  notification:
     image: traefik/whoami
-    hostname: rule-engine
+    hostname: notification
     ports:
       - "8084:80"
     restart: always
@@ -156,7 +156,7 @@ services:
     image: traefik/whoami
     hostname: pg-payment-gateway
     ports:
-      - "8103:80"  # Reassigned from 8084 (conflict with rule-engine)
+      - "8103:80"  # Reassigned from 8084 (conflict with notification)
     restart: always
 
   pg-payment-mandate:
