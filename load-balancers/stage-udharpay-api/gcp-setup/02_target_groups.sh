@@ -61,7 +61,7 @@ echo "=== Step 1: Ensure Instance Group with all named ports ==="
 # udharpay-api:8000,\
 # superkey:8083,\
 # dlt:8085,\
-# rule-engine:8084,\
+# notification:8084,\
 # charge-service:8092,\
 # party-service:8093,\
 # workflow:8246,\
@@ -94,6 +94,8 @@ echo "=== Step 1: Ensure Instance Group with all named ports ==="
 #   customer-dlc-app-stage:8284  (stage container, routed via stage-customer-dlc.rocketpay.co.in)
 #   checkout-app-stage:8285      (stage container, routed via checkout-staging.rocketpay.co.in / .udharpay.com)
 #   crm-app-stage:8286           (stage container, routed via stage-crm.rocketpay.co.in)
+#   notification:8084            (Kotlin notification service, api-staging.../notification/)
+# rule-engine is retired and notification took its port 8084, so rule-engine:8084 is dropped.
 echo "=== Step 1b: Ensure merchant-app named ports on $IG_NAME ==="
 EXISTING_PORTS=$(gcloud compute instance-groups unmanaged describe "$IG_NAME" \
   --project="$PROJECT_ID" --zone="$ZONE" \
@@ -139,7 +141,7 @@ create_hc "stage-hc-as1-payments-and-billing"        "/"                        
 create_hc "stage-hc-as1-udharpay-api"                "/"                               8000
 create_hc "stage-hc-as1-superkey"                    "/superkey"                       8083
 create_hc "stage-hc-as1-dlt"                         "/dlt/actuator/health"            8085
-create_hc "stage-hc-as1-platform-rule-engine"        "/rule/actuator/health"           8084
+create_hc "stage-hc-as1-notification"               "/notification/actuator/health"   8084
 # create_hc "stage-hc-as1-platform-charge-service"     "/"                               8092
 # create_hc "stage-hc-as1-platform-party-service"      "/"                               8093
 create_hc "stage-hc-as1-workflow"                    "/"                               8246
@@ -206,7 +208,7 @@ create_bs "stage-bs-as1-payments-and-billing"            "stage-hc-as1-payments-
 create_bs "stage-bs-as1-udharpay-api"                    "stage-hc-as1-udharpay-api"               "udharpay-api"
 create_bs "stage-bs-as1-superkey"                        "stage-hc-as1-superkey"                   "superkey"
 create_bs "stage-bs-as1-dlt"                             "stage-hc-as1-dlt"                        "dlt"
-create_bs "stage-bs-as1-platform-rule-engine"            "stage-hc-as1-platform-rule-engine"       "rule-engine"
+create_bs "stage-bs-as1-notification"                    "stage-hc-as1-notification"               "notification"
 # create_bs "stage-bs-as1-platform-charge-service"         "stage-hc-as1-platform-charge-service"    "charge-service"
 # create_bs "stage-bs-as1-platform-party-service"          "stage-hc-as1-platform-party-service"     "party-service"
 create_bs "stage-bs-as1-workflow"                        "stage-hc-as1-workflow"                   "workflow"
