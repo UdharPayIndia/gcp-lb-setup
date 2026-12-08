@@ -57,6 +57,11 @@ pathMatchers:
   name: staging-payment-schedule-customer-paths
 - defaultService: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-checkout-app-stage
   name: checkout-app-paths
+  pathRules:
+  - paths:
+    - /help-new
+    - /help-new/*
+    service: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-faq-web-app-stage
 - defaultService: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-crm-app-stage
   name: crm-app-paths
 - defaultService: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendBuckets/stage-bb-as1-default-503
