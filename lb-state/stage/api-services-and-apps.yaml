@@ -223,6 +223,7 @@ pathMatchers:
     - prefixMatch: /common/payment-orders/
     - prefixMatch: /common/party/
     - prefixMatch: /common/preferences/
+    - prefixMatch: /common/documents/
     priority: 150
     service: https://www.googleapis.com/compute/v1/projects/rocketpay-gcp-setup/global/backendServices/stage-bs-as1-payments-and-billing
   - matchRules:
