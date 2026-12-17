@@ -28,6 +28,8 @@ DOMAINS=(
   "checkout-staging.rocketpay.co.in"
   "checkout-staging.udharpay.com"
   "stage-crm.rocketpay.co.in"
+  "distributor.rocketpay.co.in"
+  "gcp-distributor.rocketpay.co.in"
 )
 
 echo "=== Step 1: Create Certificate Map ==="
