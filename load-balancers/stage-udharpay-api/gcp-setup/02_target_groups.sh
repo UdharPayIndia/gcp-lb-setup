@@ -94,6 +94,7 @@ echo "=== Step 1: Ensure Instance Group with all named ports ==="
 #   customer-dlc-app-stage:8284  (stage container, routed via stage-customer-dlc.rocketpay.co.in)
 #   checkout-app-stage:8285      (stage container, routed via checkout-staging.rocketpay.co.in / .udharpay.com)
 #   crm-app-stage:8286           (stage container, routed via stage-crm.rocketpay.co.in)
+#   distributor-app-prod:8062    (prod container, routed via distributor.rocketpay.co.in)
 #   notification:8084            (Kotlin notification service, api-staging.../notification/)
 # rule-engine is retired and notification took its port 8084, so rule-engine:8084 is dropped.
 echo "=== Step 1b: Ensure merchant-app named ports on $IG_NAME ==="
@@ -101,7 +102,7 @@ EXISTING_PORTS=$(gcloud compute instance-groups unmanaged describe "$IG_NAME" \
   --project="$PROJECT_ID" --zone="$ZONE" \
   --format="json" | jq -r '.namedPorts[]? | "\(.name):\(.port)"' | paste -sd "," -)
 ALL_PORTS="$EXISTING_PORTS"
-for NP in "merchant-app-prod:8061" "merchant-app-stage:8283" "customer-dlc-app-stage:8284" "checkout-app-stage:8285" "crm-app-stage:8286"; do
+for NP in "merchant-app-prod:8061" "merchant-app-stage:8283" "customer-dlc-app-stage:8284" "checkout-app-stage:8285" "crm-app-stage:8286" "distributor-app-prod:8062"; do
   if echo "$ALL_PORTS" | tr ',' '\n' | grep -qx "$NP"; then
     echo "  -> $NP already present"
   else
@@ -150,6 +151,10 @@ create_hc "stage-hc-as1-key-gateway"                 "/key-gateway/"            
 create_hc "stage-hc-as1-platform-common"             "/book/actuator/health"           8094
 create_hc "stage-hc-as1-product-order"               "/product-order/actuator/health"  8090
 create_hc "stage-hc-as1-distributor-app"             "/"                               3000
+# distributor-app-prod — production distributor web app (Kotlin/Wasm bundle served
+# by web-host/server.js), moved from the AWS EC2 prod-distributor-app.
+#   prod host 8062 -> container 8062  (distributor.rocketpay.co.in)
+create_hc "stage-hc-as1-distributor-app-prod"        "/"                               8062
 # merchant-app — KMP/Wasm web app served by server.js. Two containers on the same VM:
 #   prod  host 8061 -> container 8283  (merchant.rocketpay.co.in)
 #   stage host 8283 -> container 8283  (stage-merchant.rocketpay.co.in)
@@ -217,6 +222,7 @@ create_bs "stage-bs-as1-key-gateway"                     "stage-hc-as1-key-gatew
 create_bs "stage-bs-as1-platform-common"                 "stage-hc-as1-platform-common"            "platform-common"
 create_bs "stage-bs-as1-product-order"                   "stage-hc-as1-product-order"              "product-order"
 create_bs "stage-bs-as1-distributor-app"                 "stage-hc-as1-distributor-app"            "distributor-app"
+create_bs "stage-bs-as1-distributor-app-prod"            "stage-hc-as1-distributor-app-prod"       "distributor-app-prod"
 create_bs "stage-bs-as1-merchant-app-prod"               "stage-hc-as1-merchant-app-prod"          "merchant-app-prod"
 create_bs "stage-bs-as1-merchant-app-stage"              "stage-hc-as1-merchant-app-stage"         "merchant-app-stage"
 create_bs "stage-bs-as1-customer-dlc-app-stage"          "stage-hc-as1-customer-dlc-app-stage"     "customer-dlc-app-stage"
